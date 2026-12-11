@@ -51,16 +51,16 @@ test("layout remains inside the viewport and all images load", async ({
   expect(errors).toEqual([]);
 });
 
-test("project filters retain all eight projects", async ({ page }) => {
+test("project filters retain all nine projects", async ({ page }) => {
   await expect(page.locator(".project-card")).toHaveCount(3);
-  await expect(page.locator(".project-index article")).toHaveCount(5);
+  await expect(page.locator(".project-index article")).toHaveCount(6);
   await page.getByRole("button", { name: "Web applications" }).click();
-  await expect(page.locator(".project-card")).toHaveCount(6);
+  await expect(page.locator(".project-card")).toHaveCount(7);
   await page.getByRole("button", { name: "Systems & hardware" }).click();
   await expect(page.locator(".project-card")).toHaveCount(2);
   await expect(page.locator(".systems-visual")).toBeVisible();
   await page.getByRole("button", { name: "All work" }).click();
-  await expect(page.locator(".project-index article")).toHaveCount(5);
+  await expect(page.locator(".project-index article")).toHaveCount(6);
 });
 
 test("project dialog, gallery, focus trap and Escape work", async ({
@@ -95,6 +95,7 @@ test("all project records open and close without losing page position", async ({
   page,
 }) => {
   const names = [
+    "ReleaseGate",
     "MoodFood",
     "NASJ",
     "Hekayah",

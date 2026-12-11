@@ -105,38 +105,72 @@ export const techStackRibbon = [
 
 export const projects = [
   {
-    id: "hekayah",
-    number: "03",
-    category: "Full-Stack Application",
+    id: "releasegate",
+    number: "01",
+    category: "Release Control Plane",
+    badge: "LIVE • 2026",
+    color: "teal",
+    title: "ReleaseGate - Feature Flag Release Control Plane",
+    subtitle: "Governed Feature Flag Releases",
+    headline: "Feature Flag Release Governance",
+    description: "A self-hosted release control plane for feature flags: production changes need a second approver, rollout is deterministic per user, and a circuit breaker rolls a failing release back without a deploy.",
+    longDescription: "ReleaseGate treats every production flag change as a governed release rather than a merge: a second engineer approves it, a sticky hash keeps each user's bucket stable as the rollout percentage moves, and a circuit breaker watches the error rate and rolls the flag back on its own. Every state change lands in a SHA-256 hash-chained audit log that the database refuses to update or delete.",
+    metrics: [
+      { label: "Stack", value: "React + FastAPI" },
+      { label: "Team", value: "3 engineers" },
+      { label: "Status", value: "Live" }
+    ],
+    implementation: [
+      "Owned the backlog as Product Owner and built the evaluation engine, live sandbox and dashboard in a three-person team",
+      "Bucketed every user with a SHA-256 sticky hash per environment, so raising a rollout percentage never drops someone who was already enabled",
+      "Enforced four-eyes approval in the API: the author of a production change gets a 403 on their own release, and the diff is recorded before anyone signs it",
+      "Tripped the circuit breaker at a 5% error rate over 20 or more samples in a rolling 60 seconds, rolling the flag back and writing exactly one audit entry",
+      "Chained every audit entry to the previous hash and rejected UPDATE and DELETE with database triggers, so a tampered row breaks every hash after it"
+    ],
+    tags: ["React 19", "TypeScript", "FastAPI", "SQLAlchemy 2", "SQLite", "Docker Compose", "GitHub Actions"],
+    liveLink: "https://releasegate-frontend.vercel.app",
+    githubLink: null,
+    image: "/generated/releasegate-flags.webp",
+    images: [
+      { src: "/generated/releasegate-flags.webp", caption: "Feature flags across dev, staging and production" },
+      { src: "/generated/releasegate-approvals.webp", caption: "Four-eyes approval queue with production diffs" }
+    ]
+  },
+  {
+    id: "moodfood",
+    number: "02",
+    category: "Restaurant Discovery Platform",
     badge: "FULL-STACK • 2025",
     color: "amber",
-    title: "Hekayah - AI-Assisted Manga Platform",
-    subtitle: "AI-Powered Comic Creation Platform",
-    headline: "AI-Powered Comic Creation Platform",
-    description: "Developed frontend features and automated testing suites for an AI-powered comic creation platform. Engineered complete Arabic localization (i18n), resolved complex RTL layout shifts in project creation modals, and built end-to-end QA automation.",
-    longDescription: "Developed frontend features and automated testing suites for an AI-powered comic creation platform. Engineered complete Arabic localization (i18n), resolved complex RTL layout shifts in project creation modals, and built end-to-end QA automation.",
+    title: "MoodFood — Restaurant Discovery Platform",
+    subtitle: "Saudi Restaurant Discovery Platform",
+    headline: "Restaurant Discovery Platform",
+    description: "Comprehensive restaurant discovery platform for Saudi Arabia, helping users explore restaurants, ratings, menus, food and beverage offerings, locations, and detailed venue information.",
+    longDescription: "Comprehensive restaurant discovery platform for Saudi Arabia, helping users explore restaurants, ratings, menus, food and beverage offerings, locations, and detailed venue information.",
     metrics: [
-      { label: "Stack", value: "React + Next.js" },
-      { label: "QA", value: "Automation" },
+      { label: "Stack", value: "Next.js + Express" },
+      { label: "Database", value: "MySQL / Sequelize" },
       { label: "Type", value: "Full Stack" }
     ],
     implementation: [
-      "Developed frontend features for AI-powered comic creation platform",
-      "Engineered complete Arabic localization (i18n)",
-      "Resolved complex RTL layout shifts in project creation modals",
-      "Built end-to-end QA automation testing suites"
+      "Engineered RESTful API architecture with Node.js, Express, TypeScript, and Sequelize ORM",
+      "Built a modern interactive restaurant discovery experience with Next.js and Tailwind CSS",
+      "Implemented restaurant, menu, product, and location data management",
+      "Designed multi-role authentication and permission management for platform administration"
     ],
-    tags: ["React", "Next.js", "Tailwind CSS", "QA Automation"],
-    liveLink: null,
+    tags: ["Next.js", "TypeScript", "Node.js", "Express", "Sequelize", "MySQL", "Tailwind CSS", "REST API"],
+    liveLink: "https://moodfoodksa.com/",
     githubLink: null,
-    image: "/generated/hekayah.webp",
+    image: "/generated/moodfoodhero1.webp",
     images: [
-      { src: "/generated/hekayah.webp", caption: "Hekayah Platform Interface" }
+      { src: "/generated/moodfoodhero1.webp", caption: "Restaurant Discovery & Exploration" },
+      { src: "/generated/moodfoodadmin1.webp", caption: "Admin Dashboard - Analytics & Overview" },
+      { src: "/generated/moodfoodadmin2.webp", caption: "Admin Dashboard - Restaurant & Menu Management" }
     ]
   },
   {
     id: "nasj",
-    number: "02",
+    number: "03",
     category: "E-commerce",
     badge: "E-COMMERCE • 2025",
     color: "emerald",
@@ -168,40 +202,38 @@ export const projects = [
     ]
   },
   {
-    id: "moodfood",
-    number: "01",
-    category: "Restaurant Discovery Platform",
+    id: "hekayah",
+    number: "04",
+    category: "Full-Stack Application",
     badge: "FULL-STACK • 2025",
     color: "amber",
-    title: "MoodFood — Restaurant Discovery Platform",
-    subtitle: "Saudi Restaurant Discovery Platform",
-    headline: "Restaurant Discovery Platform",
-    description: "Comprehensive restaurant discovery platform for Saudi Arabia, helping users explore restaurants, ratings, menus, food and beverage offerings, locations, and detailed venue information.",
-    longDescription: "Comprehensive restaurant discovery platform for Saudi Arabia, helping users explore restaurants, ratings, menus, food and beverage offerings, locations, and detailed venue information.",
+    title: "Hekayah - AI-Assisted Manga Platform",
+    subtitle: "AI-Powered Comic Creation Platform",
+    headline: "AI-Powered Comic Creation Platform",
+    description: "Developed frontend features and automated testing suites for an AI-powered comic creation platform. Engineered complete Arabic localization (i18n), resolved complex RTL layout shifts in project creation modals, and built end-to-end QA automation.",
+    longDescription: "Developed frontend features and automated testing suites for an AI-powered comic creation platform. Engineered complete Arabic localization (i18n), resolved complex RTL layout shifts in project creation modals, and built end-to-end QA automation.",
     metrics: [
-      { label: "Stack", value: "Next.js + Express" },
-      { label: "Database", value: "MySQL / Sequelize" },
+      { label: "Stack", value: "React + Next.js" },
+      { label: "QA", value: "Automation" },
       { label: "Type", value: "Full Stack" }
     ],
     implementation: [
-      "Engineered RESTful API architecture with Node.js, Express, TypeScript, and Sequelize ORM",
-      "Built a modern interactive restaurant discovery experience with Next.js and Tailwind CSS",
-      "Implemented restaurant, menu, product, and location data management",
-      "Designed multi-role authentication and permission management for platform administration"
+      "Developed frontend features for AI-powered comic creation platform",
+      "Engineered complete Arabic localization (i18n)",
+      "Resolved complex RTL layout shifts in project creation modals",
+      "Built end-to-end QA automation testing suites"
     ],
-    tags: ["Next.js", "TypeScript", "Node.js", "Express", "Sequelize", "MySQL", "Tailwind CSS", "REST API"],
-    liveLink: "https://moodfoodksa.com/",
+    tags: ["React", "Next.js", "Tailwind CSS", "QA Automation"],
+    liveLink: null,
     githubLink: null,
-    image: "/generated/moodfoodhero1.webp",
+    image: "/generated/hekayah.webp",
     images: [
-      { src: "/generated/moodfoodhero1.webp", caption: "Restaurant Discovery & Exploration" },
-      { src: "/generated/moodfoodadmin1.webp", caption: "Admin Dashboard - Analytics & Overview" },
-      { src: "/generated/moodfoodadmin2.webp", caption: "Admin Dashboard - Restaurant & Menu Management" }
+      { src: "/generated/hekayah.webp", caption: "Hekayah Platform Interface" }
     ]
   },
   {
     id: "easyrent",
-    number: "04",
+    number: "05",
     category: "Web Application",
     badge: "LIVE • 2025",
     color: "green",
@@ -232,7 +264,7 @@ export const projects = [
   },
   {
     id: "dental-clinic",
-    number: "05",
+    number: "06",
     category: "Healthcare",
     badge: "LIVE • 2025",
     color: "blue",
@@ -264,7 +296,7 @@ export const projects = [
   },
   {
     id: "mariam-portfolio",
-    number: "06",
+    number: "07",
     category: "Architecture Portfolio Website",
     badge: "CLIENT • 2025",
     color: "amber",
@@ -294,7 +326,7 @@ export const projects = [
   },
   {
     id: "headless-linux-wheelchair",
-    number: "07",
+    number: "08",
     category: "Linux & Systems",
     badge: "LINUX ADMIN • ROS 2",
     color: "emerald",
@@ -322,7 +354,7 @@ export const projects = [
   },
   {
     id: "bluetooth-control",
-    number: "08",
+    number: "09",
     category: "Hardware",
     badge: "v1.0.2 • 2024",
     color: "cyan",
@@ -350,7 +382,7 @@ export const projects = [
     images: [
       { src: "/generated/bluetooth-control.webp", caption: "Smart Robotic Car & Mobile Telemetry Controller" }
     ]
-  }
+  },
 ];
 
 export const experienceTimeline = [

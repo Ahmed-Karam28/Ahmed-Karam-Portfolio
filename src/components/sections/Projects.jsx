@@ -12,6 +12,7 @@ import { projects } from "../../data/portfolioData";
 import Reveal from "../ui/Reveal";
 
 const TITLES = {
+  releasegate: "ReleaseGate",
   hekayah: "Hekayah",
   nasj: "NASJ",
   moodfood: "MoodFood",
@@ -22,6 +23,8 @@ const TITLES = {
   "bluetooth-control": "Bluetooth control unit",
 };
 const SUMMARIES = {
+  releasegate:
+    "Feature flags with governed releases: production changes need a second approver, rollout is deterministic per user, and a circuit breaker rolls back on its own.",
   hekayah:
     "Arabic localization, RTL interfaces and automated testing for an AI-assisted comic creation platform.",
   nasj: "An e-commerce storefront with product management, Next.js API routes and Docker-based services.",
@@ -39,7 +42,7 @@ const SUMMARIES = {
     "Arduino motor control and wireless commands through HC-05 Bluetooth modules.",
 };
 const SYSTEM_IDS = new Set(["headless-linux-wheelchair", "bluetooth-control"]);
-const FEATURED_IDS = ["moodfood", "nasj", "hekayah"];
+const FEATURED_IDS = ["releasegate", "moodfood", "nasj"];
 const SYSTEM_COUNT = projects.filter((project) =>
   SYSTEM_IDS.has(project.id),
 ).length;
@@ -113,6 +116,8 @@ function ProjectLinks({ project }) {
 
 // Source-pixel crop per gallery image: trims blank bands so every frame shows content only.
 const IMAGE_CROP = {
+  "/generated/releasegate-flags.webp": { w: 1400, h: 787, y0: 0, y1: 636 },
+  "/generated/releasegate-approvals.webp": { w: 1400, h: 787, y0: 0, y1: 636 },
   "/generated/moodfoodhero1.webp": { w: 1400, h: 680, y0: 0, y1: 657 },
   "/generated/nasj1.webp": { w: 1400, h: 796, y0: 0, y1: 753 },
   "/generated/nasj4_admin.webp": { w: 1400, h: 712, y0: 0, y1: 556 },
@@ -470,7 +475,7 @@ export default function Projects() {
         </div>
         <span className="work-count" aria-live="polite">
           {filter === "all"
-            ? "3 featured / 5 more"
+            ? "3 featured / 6 more"
             : `${filtered.length} projects`}
         </span>
       </div>
@@ -491,7 +496,7 @@ export default function Projects() {
           <div className="more-work-heading">
             <Layers size={15} aria-hidden="true" />
             <h3>More explorations &amp; client work</h3>
-            <span>04 to 08</span>
+            <span>04 to 09</span>
           </div>
           <div className="project-index">
             {rest.map((project) => (
