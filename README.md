@@ -40,7 +40,7 @@ For an existing Chromium installation, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`
 - `scripts/prepare-assets.mjs`: deterministic image preparation and social artwork.
 - `public/generated/`: build output, deliberately ignored by Git.
 
-All eight original projects remain available. The default view gives three web projects more space, with a compact index for the rest. Filters show all web applications or systems/hardware work. Project details use a native dialog with keyboard controls and document scroll locking.
+All nine projects remain available. The default view gives three web projects more space, with a compact index for the rest. Filters show all web applications or systems/hardware work. Project details use a native dialog with keyboard controls and document scroll locking.
 
 ## Content review before production
 
