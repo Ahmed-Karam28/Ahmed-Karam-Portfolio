@@ -10,8 +10,8 @@ import {
   experienceTimeline,
 } from "../src/data/portfolioData.js";
 const root = path.resolve(import.meta.dirname, "..");
-test("eight projects have stable unique identifiers and implementation evidence", () => {
-  assert.equal(projects.length, 8);
+test("nine projects have stable unique identifiers and implementation evidence", () => {
+  assert.equal(projects.length, 9);
   assert.equal(
     new Set(projects.map((project) => project.id)).size,
     projects.length,
